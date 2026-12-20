@@ -1,5 +1,8 @@
 package io.github.victoresidoro.esidraw.ui.components
 
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiSpacing
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiIconSize
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiRadius
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -33,12 +35,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import io.github.victoresidoro.esidraw.domain.model.Participant
 
 @Composable
 fun ScreenHeader(title: String, subtitle: String? = null, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)) {
+    Column(modifier = modifier.fillMaxWidth().padding(horizontal = EsiSpacing.XSmall, vertical = EsiSpacing.Small)) {
         Text(title, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
         if (subtitle != null) {
 
@@ -58,10 +59,10 @@ fun SectionCard(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
     ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(modifier = Modifier.padding(EsiSpacing.Large), verticalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
-                Spacer(Modifier.width(10.dp))
+                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(EsiIconSize.Standard))
+                Spacer(Modifier.width(EsiSpacing.Snug))
                 Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             }
             content()
@@ -79,20 +80,20 @@ fun NoticeCard(
     body: @Composable ColumnScope.() -> Unit,
 ) {
     Card(modifier = modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = container, contentColor = content)) {
-        Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(22.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp), content = body)
+        Row(modifier = Modifier.padding(EsiSpacing.Large), horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
+            Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(EsiIconSize.Standard))
+            Column(verticalArrangement = Arrangement.spacedBy(EsiSpacing.Compact), content = body)
         }
     }
 }
 
 @Composable
 fun StatusBadge(text: String, container: Color, content: Color, modifier: Modifier = Modifier) {
-    Surface(shape = RoundedCornerShape(50), color = container, contentColor = content, modifier = modifier) {
+    Surface(shape = EsiRadius.Capsule, color = container, contentColor = content, modifier = modifier) {
         Text(
             text,
             style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = EsiSpacing.Snug, vertical = EsiSpacing.XSmall),
         )
     }
 }
@@ -157,6 +158,6 @@ fun RoundedTextField(
         singleLine = singleLine,
         minLines = minLines,
         keyboardOptions = keyboardOptions,
-        shape = RoundedCornerShape(16.dp),
+        shape = EsiRadius.InnerShape,
     )
 }

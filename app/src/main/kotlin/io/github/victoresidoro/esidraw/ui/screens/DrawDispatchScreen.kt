@@ -1,5 +1,6 @@
 package io.github.victoresidoro.esidraw.ui.screens
 
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiSpacing
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import io.github.victoresidoro.esidraw.domain.message.WhatsAppMessage
 import io.github.victoresidoro.esidraw.ui.EsiDrawUiState
@@ -44,10 +45,6 @@ import io.github.victoresidoro.esidraw.ui.components.NoticeCard
 import io.github.victoresidoro.esidraw.ui.components.ScreenHeader
 import io.github.victoresidoro.esidraw.ui.components.SectionCard
 import io.github.victoresidoro.esidraw.ui.components.StatusBadge
-import io.github.victoresidoro.esidraw.ui.theme.onSuccessContainer
-import io.github.victoresidoro.esidraw.ui.theme.onWarningContainer
-import io.github.victoresidoro.esidraw.ui.theme.successContainer
-import io.github.victoresidoro.esidraw.ui.theme.warningContainer
 
 @Composable
 fun DrawDispatchScreen(
@@ -72,8 +69,8 @@ fun DrawDispatchScreen(
     val organizerPlays = state.event.organizerParticipates
 
     Column(
-        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EsiSpacing.Large),
+        verticalArrangement = Arrangement.spacedBy(EsiSpacing.Large),
     ) {
         ScreenHeader("Sorteio", "Sorteie e entregue a cada pessoa o nome que ela tirou.")
 
@@ -93,7 +90,7 @@ fun DrawDispatchScreen(
                         "${state.rules.blocks.size} bloqueio(s), ${state.rules.forced.size} par(es) forçado(s). " +
                         if (organizerPlays) "Ninguém vê o resultado: ele só aparece na mensagem de cada pessoa." else "O resultado só aparece na mensagem de cada pessoa, mas você pode vê-lo depois.",
                     style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Button(onClick = onDraw, enabled = diagnosis == null, modifier = Modifier.fillMaxWidth()) { Text("Sortear") }
@@ -101,7 +98,7 @@ fun DrawDispatchScreen(
             return@Column
         }
 
-        NoticeCard(Icons.Outlined.Info, successContainer, onSuccessContainer) {
+        NoticeCard(Icons.Outlined.Info, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer) {
             Text("Sorteio feito · $sentCount de ${assigned.size} entregues", style = MaterialTheme.typography.titleMedium)
             val guarantee = EsiDrawViewModel.guaranteeText(state.event.cycleGuarantee)
 
@@ -116,36 +113,36 @@ fun DrawDispatchScreen(
                         "continua valendo.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                 )
                 Button(onClick = onIncludePending, modifier = Modifier.fillMaxWidth()) { Text("Incluir no sorteio") }
             }
         }
 
-        if (organizerPlays) NoticeCard(Icons.Outlined.Warning, warningContainer, onWarningContainer) {
+        if (organizerPlays) NoticeCard(Icons.Outlined.Warning, MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer) {
             Text("Privacidade", style = MaterialTheme.typography.titleMedium)
             Text(
                 "O WhatsApp envia a mensagem pela SUA conta e ela fica na sua conversa com cada pessoa: " +
                     "quem abrir o chat vê o nome sorteado. Se você não quer saber, use \"Revelar aqui\": " +
                     "cada pessoa vê o próprio resultado na tela, sem enviar nada.",
                 style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Justify,
+                textAlign = TextAlign.Start,
             )
         }
 
         SectionCard("Entrega individual", Icons.Outlined.Share) {
             assigned.forEach { status ->
                 val p = status.participant
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(EsiSpacing.Small)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(p.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                         if (status.messageSent) {
-                            StatusBadge("Enviado", successContainer, onSuccessContainer)
+                            StatusBadge("Enviado", EsiTheme.semantic.positive, MaterialTheme.colorScheme.onPrimary)
                         } else {
                             StatusBadge("Pendente", MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Small)) {
                         Button(
                             onClick = {
                                 val receiver = status.receiverId?.let { byId[it]?.participant }
@@ -221,7 +218,7 @@ fun DrawDispatchScreen(
         AlertDialog(
             onDismissRequest = { confirmPeek = false },
             title = { Text("Ver quem tirou quem?") },
-            text = { Text("Isso mostra TODO o resultado para você e acaba com a surpresa. Só continue se for mesmo necessário.", textAlign = TextAlign.Justify) },
+            text = { Text("Isso mostra TODO o resultado para você e acaba com a surpresa. Só continue se for mesmo necessário.", textAlign = TextAlign.Start) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmPeek = false
@@ -243,7 +240,7 @@ fun DrawDispatchScreen(
         AlertDialog(
             onDismissRequest = { confirmRedo = false },
             title = { Text("Refazer o sorteio?") },
-            text = { Text("O resultado atual e o status de envio serão apagados. Quem já recebeu a mensagem ficará com o resultado antigo.", textAlign = TextAlign.Justify) },
+            text = { Text("O resultado atual e o status de envio serão apagados. Quem já recebeu a mensagem ficará com o resultado antigo.", textAlign = TextAlign.Start) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmRedo = false

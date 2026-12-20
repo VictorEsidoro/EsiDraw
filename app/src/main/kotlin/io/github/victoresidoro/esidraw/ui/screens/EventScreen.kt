@@ -1,5 +1,6 @@
 package io.github.victoresidoro.esidraw.ui.screens
 
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiSpacing
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +35,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import io.github.victoresidoro.esidraw.domain.message.GiftValueKind
 import io.github.victoresidoro.esidraw.domain.message.Money
 import io.github.victoresidoro.esidraw.domain.model.EventSettings
@@ -68,8 +68,8 @@ fun EventScreen(
     val time: LocalTime? = event.details.time
 
     Column(
-        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EsiSpacing.Large),
+        verticalArrangement = Arrangement.spacedBy(EsiSpacing.Large),
     ) {
         ScreenHeader("Evento", "Estes dados vão na mensagem enviada a cada participante.")
 
@@ -86,7 +86,7 @@ fun EventScreen(
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
                 Column(modifier = Modifier.weight(1f)) {
                     OutlinedButton(
                         onClick = {
@@ -135,7 +135,7 @@ fun EventScreen(
                     "O que ficar vazio não aparece na mensagem.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Justify,
+                textAlign = TextAlign.Start,
             )
             RoundedTextField(
                 value = location,
@@ -147,7 +147,7 @@ fun EventScreen(
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Small)) {
                 GiftValueKind.entries.forEach { kind ->
                     FilterChip(
                         selected = event.details.giftValueKind == kind,
@@ -200,11 +200,11 @@ fun EventScreen(
                             "Você só organiza: pode ver o resultado completo e o WhatsApp é a forma mais prática de entregar."
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Justify,
+                        textAlign = TextAlign.Start,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(EsiSpacing.Medium))
                 Switch(
                     checked = event.organizerParticipates,
                     onCheckedChange = { checked -> onChange { it.copy(organizerParticipates = checked) } },
@@ -218,11 +218,11 @@ fun EventScreen(
                     "Tenta formar uma única roda (A→B→C→…→A), para ninguém descobrir o par por eliminação. " +
                         "Se as regras não permitirem, o app usa o melhor possível e avisa.",
                     style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(EsiSpacing.Medium))
                 Switch(
                     checked = event.avoidShortCycles,
                     onCheckedChange = { checked -> onChange { it.copy(avoidShortCycles = checked) } },

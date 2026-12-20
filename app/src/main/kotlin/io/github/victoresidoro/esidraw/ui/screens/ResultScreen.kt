@@ -1,5 +1,6 @@
 package io.github.victoresidoro.esidraw.ui.screens
 
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiSpacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.victoresidoro.esidraw.domain.engine.DrawValidation
@@ -60,8 +60,8 @@ fun ResultScreen(
     val currentId = if (state.drawStarted) state.history.firstOrNull()?.id else null
 
     Column(
-        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EsiSpacing.Large),
+        verticalArrangement = Arrangement.spacedBy(EsiSpacing.Large),
     ) {
         ScreenHeader(
             "Resultado",
@@ -75,7 +75,7 @@ fun ResultScreen(
                         "ninguém sem par, ninguém sorteado duas vezes e ninguém tirando a si mesmo.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                 )
             }
         }
@@ -97,7 +97,7 @@ fun ResultScreen(
                         it,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Justify,
+                        textAlign = TextAlign.Start,
                     )
                 }
                 if (isCurrent && state.pending.isNotEmpty()) {
@@ -106,10 +106,10 @@ fun ResultScreen(
                             "use Incluir no sorteio na aba Sorteio.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
-                        textAlign = TextAlign.Justify,
+                        textAlign = TextAlign.Start,
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
                     Button(
                         onClick = { if (organizerPlays) confirmView = draw else viewing = draw },
                         modifier = Modifier.weight(1f),
@@ -127,7 +127,7 @@ fun ResultScreen(
             text = {
                 Text(
                     "Isso mostra TODO o resultado e acaba com a surpresa. Só continue se for mesmo necessário.",
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                 )
             },
             confirmButton = {
@@ -161,7 +161,7 @@ fun ResultScreen(
                     } else {
                         "Só some da lista. O sorteio em uso não muda."
                     },
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                 )
             },
             confirmButton = {
@@ -207,7 +207,7 @@ private fun ValidationList(validation: DrawValidation) {
         color = if (validation.valid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
     )
     validation.checks.forEach { check ->
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+        Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Small), verticalAlignment = Alignment.Top) {
             Icon(
                 if (check.ok) Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
                 contentDescription = if (check.ok) "ok" else "erro",
@@ -232,7 +232,7 @@ fun FullResultDialog(
 ) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(modifier = Modifier.padding(EsiSpacing.Large), verticalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
                 Text("Resultado", style = MaterialTheme.typography.headlineSmall)
                 Text(
                     "$title · ${lines.size} pessoas",
@@ -241,7 +241,7 @@ fun FullResultDialog(
                 )
                 LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     itemsIndexed(lines) { index, (giver, receiver) ->
-                        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                        Column(modifier = Modifier.fillMaxWidth().padding(vertical = EsiSpacing.Small)) {
                             Text("${index + 1}. $giver", style = MaterialTheme.typography.bodyLarge)
                             Text(
                                 "→ $receiver",

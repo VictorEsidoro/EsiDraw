@@ -1,5 +1,6 @@
 package io.github.victoresidoro.esidraw.ui.screens
 
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiSpacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,7 +37,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.victoresidoro.esidraw.data.contacts.AgendaContact
@@ -87,7 +87,7 @@ fun ContactPickerDialog(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(modifier = Modifier.padding(EsiSpacing.Large), verticalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
                 Text("Escolher da agenda", style = MaterialTheme.typography.headlineSmall)
                 RoundedTextField(
                     value = query,
@@ -102,7 +102,7 @@ fun ContactPickerDialog(
                             Text("Rótulo: ${label?.title ?: "todos os contatos"}", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         DropdownMenu(expanded = labelMenu, onDismissRequest = { labelMenu = false }) {
-                            DropdownMenuItem(text = { Text("Todos os contatos", textAlign = TextAlign.Justify) }, onClick = {
+                            DropdownMenuItem(text = { Text("Todos os contatos", textAlign = TextAlign.Start) }, onClick = {
                                 label = null
                                 labelMenu = false
                             })
@@ -115,7 +115,7 @@ fun ContactPickerDialog(
                         }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Small), verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = { selected = selected + selectable.map { it.id } }) {
                         Text("Marcar todos (${selectable.size})")
                     }
@@ -161,7 +161,7 @@ fun ContactPickerDialog(
                         }
                     }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
                     OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancelar") }
                     Button(
                         enabled = selected.isNotEmpty(),
@@ -191,7 +191,7 @@ fun PasteListDialog(onDismiss: () -> Unit, onImport: (String) -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text("Colar lista") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(EsiSpacing.Small)) {
                 RoundedTextField(
                     value = text,
                     onValueChange = { text = it },
@@ -231,7 +231,7 @@ fun EditParticipantDialog(
         onDismissRequest = onDismiss,
         title = { Text("Editar participante") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(EsiSpacing.Small)) {
                 RoundedTextField(
                     value = name,
                     onValueChange = { name = it },

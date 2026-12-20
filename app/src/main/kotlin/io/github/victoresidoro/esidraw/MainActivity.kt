@@ -9,10 +9,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiBrand
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiTheme
+import io.github.victoresidoro.esiapps.ui.esiui.EsiSystemBarsAppearance
 import io.github.victoresidoro.esidraw.ui.EsiDrawApp
 import io.github.victoresidoro.esidraw.ui.EsiDrawViewModel
 import io.github.victoresidoro.esidraw.ui.Tab
-import io.github.victoresidoro.esidraw.ui.theme.EsiDrawTheme
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -30,7 +32,12 @@ class MainActivity : ComponentActivity() {
         // Só na primeira criação: ao girar a tela o mesmo intent chegaria de novo e duplicaria a importação.
         if (savedInstanceState == null) handleIncoming(intent)
         setContent {
-            EsiDrawTheme { EsiDrawApp(viewModel) }
+            // Visual EsiApps: tema claro sempre (regra do EsiApps-UI), com os ícones da barra de status escuros
+            // mesmo quando o celular está no modo escuro.
+            EsiTheme(brand = EsiBrand.Spotter) {
+                EsiSystemBarsAppearance(lightContent = false)
+                EsiDrawApp(viewModel)
+            }
         }
     }
 

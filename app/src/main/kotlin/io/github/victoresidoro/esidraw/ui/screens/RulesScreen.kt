@@ -1,5 +1,6 @@
 package io.github.victoresidoro.esidraw.ui.screens
 
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiSpacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,7 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import io.github.victoresidoro.esidraw.domain.model.DrawRules
 import io.github.victoresidoro.esidraw.domain.model.Pairing
 import io.github.victoresidoro.esidraw.domain.model.ParticipantStatus
@@ -54,8 +54,8 @@ fun RulesScreen(
     var forcedReceiver by rememberSaveable { mutableStateOf<Long?>(null) }
 
     Column(
-        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(EsiSpacing.Large),
+        verticalArrangement = Arrangement.spacedBy(EsiSpacing.Large),
     ) {
         ScreenHeader("Regras", "Quem não pode tirar quem, e quem já está combinado.")
 
@@ -63,7 +63,7 @@ fun RulesScreen(
             Text(
                 "Cadastre pelo menos 2 participantes para criar regras.",
                 style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Justify,
+                textAlign = TextAlign.Start,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             return@Column
@@ -73,7 +73,7 @@ fun RulesScreen(
             Text(
                 "A primeira pessoa NÃO pode tirar a segunda.",
                 style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Justify,
+                textAlign = TextAlign.Start,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             PersonPicker("Quem tira", people, blockGiver, { blockGiver = it }, Modifier.fillMaxWidth(), excludeId = blockReceiver)
@@ -112,7 +112,7 @@ fun RulesScreen(
             Text(
                 "A primeira pessoa TEM que tirar a segunda. Cada pessoa só pode ser tirada por uma.",
                 style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Justify,
+                textAlign = TextAlign.Start,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             PersonPicker("Quem tira", people, forcedGiver, { forcedGiver = it }, Modifier.fillMaxWidth(), excludeId = forcedReceiver)

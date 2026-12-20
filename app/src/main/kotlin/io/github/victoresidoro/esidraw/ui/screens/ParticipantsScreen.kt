@@ -1,5 +1,6 @@
 package io.github.victoresidoro.esidraw.ui.screens
 
+import io.github.victoresidoro.esiapps.ui.designsystem.EsiSpacing
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -43,7 +44,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.github.victoresidoro.esidraw.data.sheet.XlsxTemplate
 import io.github.victoresidoro.esidraw.data.vcard.ImportedContact
@@ -104,8 +104,8 @@ fun ParticipantsScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(EsiSpacing.Large),
+        verticalArrangement = Arrangement.spacedBy(EsiSpacing.Large),
     ) {
         item { ScreenHeader("Participantes", "${participants.size} na lista") }
 
@@ -137,7 +137,7 @@ fun ParticipantsScreen(
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text("Adicionar") }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
                     OutlinedButton(
                         onClick = {
                             val granted = ContextCompat.checkSelfPermission(
@@ -150,7 +150,7 @@ fun ParticipantsScreen(
                     ) { Text("Da agenda") }
                     OutlinedButton(onClick = { pasteOpen = true }, modifier = Modifier.weight(1f)) { Text("Colar lista") }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.Medium)) {
                     OutlinedButton(
                         onClick = { if (!shareTemplate(context)) onMessage("Não consegui enviar o modelo.") },
                         modifier = Modifier.weight(1f),
@@ -169,7 +169,7 @@ fun ParticipantsScreen(
                         "salve no celular ou no Drive e importe. Aceita também .csv.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                 )
             }
         }
@@ -181,7 +181,7 @@ fun ParticipantsScreen(
                         "crie um rótulo no Google Contatos, ou marque todos de uma vez em Da agenda. " +
                         "Também dá para compartilhar contatos direto para o EsiDraw.",
                     style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -193,7 +193,7 @@ fun ParticipantsScreen(
                     "Salve a lista como um grupo (ex.: Grupo da Alegria). No ano seguinte, carregue o grupo, " +
                         "edite quem entrou, saiu ou trocou de telefone, e atualize o grupo.",
                     style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 RoundedTextField(
@@ -211,13 +211,13 @@ fun ParticipantsScreen(
                 groups.forEach { group ->
                     Column {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        Text(group.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 8.dp))
+                        Text(group.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = EsiSpacing.Small))
                         Text(
                             if (group.memberCount == 1) "1 pessoa" else "${group.memberCount} pessoas",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(EsiSpacing.XSmall)) {
                             TextButton(onClick = {
                                 if (participants.isEmpty()) onLoadGroup(group) else confirmLoad = group
                             }) { Text("Usar") }
@@ -238,7 +238,7 @@ fun ParticipantsScreen(
                         "Toque em uma pessoa para editar o nome ou o telefone."
                     },
                     style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Justify,
+                    textAlign = TextAlign.Start,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -249,7 +249,7 @@ fun ParticipantsScreen(
             Column(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable { editing = status }.padding(horizontal = 8.dp),
+                    modifier = Modifier.clickable { editing = status }.padding(horizontal = EsiSpacing.Small),
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(p.name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
@@ -286,7 +286,7 @@ fun ParticipantsScreen(
         AlertDialog(
             onDismissRequest = { confirmLoad = null },
             title = { Text("Usar o grupo ${group.name}?") },
-            text = { Text("A lista atual, as regras e o sorteio serão substituídos pelas ${group.memberCount} pessoas do grupo.", textAlign = TextAlign.Justify) },
+            text = { Text("A lista atual, as regras e o sorteio serão substituídos pelas ${group.memberCount} pessoas do grupo.", textAlign = TextAlign.Start) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmLoad = null
@@ -300,7 +300,7 @@ fun ParticipantsScreen(
         AlertDialog(
             onDismissRequest = { confirmUpdate = null },
             title = { Text("Atualizar ${group.name}?") },
-            text = { Text("Os membros do grupo passam a ser as ${participants.size} pessoas da lista atual.", textAlign = TextAlign.Justify) },
+            text = { Text("Os membros do grupo passam a ser as ${participants.size} pessoas da lista atual.", textAlign = TextAlign.Start) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmUpdate = null
@@ -314,7 +314,7 @@ fun ParticipantsScreen(
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text("Excluir ${group.name}?") },
-            text = { Text("Só o grupo salvo some. A lista atual não muda.", textAlign = TextAlign.Justify) },
+            text = { Text("Só o grupo salvo some. A lista atual não muda.", textAlign = TextAlign.Start) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = null

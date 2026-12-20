@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Só o tema da janela antes do Compose desenhar; o visual do app fica em ui/theme. -->
+<!-- Só o tema da janela antes do Compose desenhar; o visual vem do EsiTheme (EsiApps-UI), só tema claro. -->
 <resources>
     <style name="Theme.EsiDraw" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
