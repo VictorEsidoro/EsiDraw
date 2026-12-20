@@ -91,7 +91,7 @@ class VCardParserTest {
 
     @Test
     fun `tel em formato de URI e BOM no inicio`() {
-        val text = "﻿BEGIN:VCARD\nFN:Ana\nTEL:tel:+5531988887777\nEND:VCARD"
+        val text = "\uFEFFBEGIN:VCARD\nFN:Ana\nTEL:tel:+5531988887777\nEND:VCARD"
         assertEquals("5531988887777", VCardParser.parse(text).single().toImported().phone)
     }
 

@@ -77,7 +77,7 @@ object SpreadsheetParser {
         bytes.size > 3 && bytes[0] == 'P'.code.toByte() && bytes[1] == 'K'.code.toByte()
 
     internal fun readCsv(bytes: ByteArray): List<List<String>> {
-        val text = decode(bytes).removePrefix("﻿")
+        val text = decode(bytes).removePrefix("\uFEFF")
         val firstLine = text.lineSequence().firstOrNull { it.isNotBlank() }.orEmpty()
         val delimiter = listOf(';', ',', '\t').maxBy { d -> firstLine.count { it == d } }
             .takeIf { d -> firstLine.contains(d) } ?: ';'

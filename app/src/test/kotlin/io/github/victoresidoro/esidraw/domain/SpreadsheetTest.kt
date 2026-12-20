@@ -43,7 +43,7 @@ class SpreadsheetTest {
 
     @Test
     fun `csv com ponto e virgula e acentos em UTF-8 com BOM`() {
-        val csv = "﻿Nome;Telefone\nJoão Teste;(31) 99999-0001\n\"Maria; Teste\";31 99999-0002\n"
+        val csv = "\uFEFFNome;Telefone\nJoão Teste;(31) 99999-0001\n\"Maria; Teste\";31 99999-0002\n"
         val entries = SpreadsheetParser.parse(csv.toByteArray(Charsets.UTF_8))
         assertEquals(
             listOf(ListEntry("João Teste", "5531999990001"), ListEntry("Maria; Teste", "5531999990002")),

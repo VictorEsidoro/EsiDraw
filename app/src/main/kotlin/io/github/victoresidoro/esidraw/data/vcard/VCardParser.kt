@@ -37,7 +37,7 @@ object VCardParser {
         var phones = mutableListOf<VCardPhone>()
         var inCard = false
 
-        for (line in unfold(text.removePrefix("﻿"))) {
+        for (line in unfold(text.removePrefix("\uFEFF"))) {
             val upper = line.trim().uppercase()
             when {
                 upper == "BEGIN:VCARD" -> {

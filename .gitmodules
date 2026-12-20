@@ -1,0 +1,6 @@
+[submodule "vendor/EsiApps-UI"]
+	path = vendor/EsiApps-UI
+	url = https://github.com/VictorEsidoro/EsiApps-UI.git
+[submodule "vendor/EsiApps-UILab"]
+	path = vendor/EsiApps-UILab
+	url = https://github.com/VictorEsidoro/EsiApps-UILab.git

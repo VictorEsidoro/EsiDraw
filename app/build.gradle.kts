@@ -10,8 +10,8 @@ android {
 
     defaultConfig {
         applicationId = "io.github.victoresidoro.esidraw"
-        // 26 = java.time sem desugaring e ícones adaptativos sem fallback em PNG.
-        minSdk = 26
+        // 30 = o mínimo das bibliotecas EsiApps (EsiApps-UI e EsiApps-UILab).
+        minSdk = 30
         targetSdk = 37
         // O CI de release sobrescreve os dois (-PappVersionName=0.1.0-test.2 -PappVersionCode=<nº da execução>):
         // o APK mostra a versão exata e um build de teste novo sempre instala por cima do anterior.
@@ -74,6 +74,9 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.esiapps.ui.core)
+    implementation(libs.esiapps.ui.glass)
+    implementation(libs.esiapps.uilab)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
